@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color Blindness Diagnostic App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-card">
+
+    <!-- Screen 1: Welcome & Rules -->
+    <section id="welcome-screen" class="screen active">
+      <div class="header-icon">👁️</div>
+      <h1>কালার ব্লাইন্ডনেস ডায়াগনস্টিক টেস্ট</h1>
+      <p>১৮টি বিশেষ প্লেটের সাহায্যে জানুন আপনার দৃষ্টিশক্তির ধরণ।</p>
+      
+      <div class="instructions">
+        <h3>পরীক্ষার নিয়মাবলী:</h3>
+        <ul>
+          <li>স্ক্রিনের ব্রাইটনেস **১০০%** রাখুন।</li>
+          <li>মোবাইল বা পিসির **Night Care Mode / Eye Comfort Filter** বন্ধ করুন।</li>
+          <li>স্ক্রিন থেকে চোখের দূরত্ব অন্তত **৭৫ সেমি (২.৫ ফুট)** রাখুন।</li>
+        </ul>
+      </div>
+
+      <button class="btn btn-primary" onclick="startTest()">পরীক্ষা শুরু করুন</button>
+    </section>
+
+    <!-- Screen 2: Test Interface -->
+    <section id="test-screen" class="screen">
+      <div class="progress-container">
+        <div class="progress-info">
+          <span id="progress-text">প্লেট ১ / ১৮</span>
+          <span id="progress-percent">0%</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div id="progress-bar-fill" class="progress-bar-fill"></div>
+        </div>
+      </div>
+
+      <div class="plate-wrapper">
+        <img id="plate-image" src="" alt="Ishihara Plate">
+      </div>
+
+      <div class="input-container">
+        <p class="input-label">ছবিটিতে কি কোনো সংখ্যা দেখছেন?</p>
+        <div class="form-group">
+          <input type="number" id="user-input" placeholder="সংখ্যা লিখুন" autocomplete="off" autofocus>
+        </div>
+        
+        <div class="btn-group">
+          <button class="btn btn-secondary" onclick="handleAnswer('nothing')">কিছুই দেখা যাচ্ছে না</button>
+          <button class="btn btn-primary" onclick="submitAnswer()">পরবর্তী ➔</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 3: Diagnostic Result -->
+    <section id="result-screen" class="screen">
+      <div class="result-badge" id="result-badge">ফলাফল</div>
+      <h2 id="result-title">বিশ্লেষণ করা হচ্ছে...</h2>
+      <p id="result-description"></p>
+
+      <div class="score-summary">
+        <div class="score-card">
+          <span class="score-num" id="control-score">0/2</span>
+          <span class="score-lbl">Control Pass</span>
+        </div>
+        <div class="score-card">
+          <span class="score-num" id="rg-score">0/8</span>
+          <span class="score-lbl">Red-Green Pass</span>
+        </div>
+        <div class="score-card">
+          <span class="score-num" id="by-score">0/6</span>
+          <span class="score-lbl">Blue-Yellow Pass</span>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" onclick="restartTest()">পুনরায় পরীক্ষা দিন</button>
+    </section>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
